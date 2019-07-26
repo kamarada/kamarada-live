@@ -11,10 +11,10 @@ pkgname=('manjaro-live-base'
 	'manjaro-live-skel'
 	'manjaro-live-portable-efi')
 pkgver=20190717
-pkgrel=1
+pkgrel=3
 pkgdesc='Manjaro Linux live session'
 arch=('any')
-url="https://github.com/manjaro/manjaro-tools-livecd"
+url="https://gitlab.manjaro.org/tools/development-tools/manjaro-tools-livecd"
 license=('GPL')
 makedepends=('git')
 source=("git+$url.git")
