@@ -10,8 +10,8 @@ pkgname=('manjaro-live-base'
 	'manjaro-live-systemd'
 	'manjaro-live-skel'
 	'manjaro-live-portable-efi')
-pkgver=20190717
-pkgrel=3
+pkgver=20190901
+pkgrel=1
 pkgdesc='Manjaro Linux live session'
 arch=('any')
 url="https://gitlab.manjaro.org/tools/development-tools/manjaro-tools-livecd"
