@@ -10,7 +10,7 @@ pkgname=('manjaro-live-base'
 	'manjaro-live-systemd'
 	'manjaro-live-skel'
 	'manjaro-live-portable-efi')
-pkgver=20190901
+pkgver=20240214
 pkgrel=1
 pkgdesc='Manjaro Linux live session'
 arch=('any')
