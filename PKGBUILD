@@ -2,75 +2,69 @@
 # Contributor: artoo <artoo@manjaro.org>
 # Contributor: anex <assassin.anex[@]gmail.com>
 
-_repo=manjaro-tools-livecd
-
+pkgname=(
+  'manjaro-live-base'
+#  'manjaro-live-openrc'
+  'manjaro-live-systemd'
+  'manjaro-live-skel'
+  'manjaro-live-portable-efi'
+)
 pkgbase=manjaro-live
-pkgname=('manjaro-live-base'
-	#'manjaro-live-openrc'
-	'manjaro-live-systemd'
-	'manjaro-live-skel'
-	'manjaro-live-portable-efi')
 pkgver=20240214
-pkgrel=1
-pkgdesc='Manjaro Linux live session'
+pkgrel=2
+pkgdesc="Manjaro Linux live session"
 arch=('any')
 url="https://gitlab.manjaro.org/tools/development-tools/manjaro-tools-livecd"
-license=('GPL')
+license=('GPL-3.0-or-later')
 makedepends=('git')
-source=("git+$url.git")
-sha256sums=('SKIP')
+_commit=503a60fb5f022f9d9d78506f9f1bc0fad35dac31
+source=("git+https://gitlab.manjaro.org/tools/development-tools/manjaro-tools-livecd.git#commit=${_commit}")
+sha256sums=('70c78d437d3a7a1a5a61a483d6bffdcd4a07006304d4a8ffe9814c4a5f5cac36')
 
 pkgver() {
-	date +%Y%m%d
+  git show -s --date=format:'%Y%m%d' --format=%cd
 }
 
 build() {
-	cd ${srcdir}/${_repo} #-${pkgver}
-	make PREFIX=/usr SYSCONFDIR=/etc
+  cd manjaro-tools-livecd
+  make PREFIX='/usr'
 }
 
 package_manjaro-live-base() {
-	pkgdesc='Manjaro Linux live base scripts'
-	depends=('manjaro-tools-base>=0.13')
-	conflicts=('manjaro-livecd-base')
-	replaces=('manjaro-livecd-base')
+  pkgdesc="Manjaro Linux live base scripts"
+  depends=('manjaro-tools-base')
 
-	cd ${srcdir}/${_repo} #-${pkgver}
-	make PREFIX=/usr SYSCONFDIR=/etc DESTDIR=${pkgdir} install_base
+  cd manjaro-tools-livecd
+  make PREFIX='/usr' DESTDIR="${pkgdir}" install_base
 }
 
 package_manjaro-live-openrc() {
-	pkgdesc='Manjaro Linux live openrc init scripts'
-	depends=('openrc' 'manjaro-live-base')
-	conflicts=('manjaro-livecd-openrc')
-# 	replaces=('manjaro-livecd-openrc')
+  pkgdesc="Manjaro Linux live openrc init scripts"
+  depends=('openrc' 'manjaro-live-base')
 
-	cd ${srcdir}/${_repo} #-${pkgver}
-	make PREFIX=/usr SYSCONFDIR=/etc DESTDIR=${pkgdir} install_rc
+  cd manjaro-tools-livecd
+  make PREFIX='/usr' DESTDIR="${pkgdir}" install_rc
 }
 
 package_manjaro-live-systemd() {
-	pkgdesc='Manjaro Linux live systemd units'
-	depends=('systemd' 'manjaro-live-base')
-	conflicts=('manjaro-livecd-systemd')
-# 	replaces=('manjaro-livecd-systemd')
+  pkgdesc="Manjaro Linux live systemd units"
+  depends=('systemd' 'manjaro-live-base')
 
-	cd ${srcdir}/${_repo} #-${pkgver}
-	make PREFIX=/usr SYSCONFDIR=/etc DESTDIR=${pkgdir} install_sd
+  cd manjaro-tools-livecd
+  make PREFIX='/usr' DESTDIR="${pkgdir}" install_sd
 }
 
 package_manjaro-live-skel() {
-	pkgdesc='Manjaro Linux live session autostart items'
+  pkgdesc="Manjaro Linux live session autostart items"
 
-	cd ${srcdir}/${_repo} #-${pkgver}
-	make PREFIX=/usr SYSCONFDIR=/etc DESTDIR=${pkgdir} install_xdg
+  cd manjaro-tools-livecd
+  make PREFIX='/usr' DESTDIR="${pkgdir}" install_xdg
 }
 
-
 package_manjaro-live-portable-efi() {
-	pkgdesc='Manjaro Linux live session portable efi settings'
-    depends=('grub')
+  pkgdesc="Manjaro Linux live session portable efi settings"
+  depends=('grub')
 
-	cd ${srcdir}/${_repo} #-${pkgver}
-	make PREFIX=/usr SYSCONFDIR=/etc DESTDIR=${pkgdir} install_portable_efi
+  cd manjaro-tools-livecd
+  make PREFIX='/usr' DESTDIR="${pkgdir}" install_portable_efi
 }
