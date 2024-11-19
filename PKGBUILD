@@ -10,18 +10,19 @@ pkgname=(
   'manjaro-live-portable-efi'
 )
 pkgbase=manjaro-live
-pkgver=20240214
-pkgrel=2
+pkgver=20241119
+pkgrel=1
 pkgdesc="Manjaro Linux live session"
 arch=('any')
 url="https://gitlab.manjaro.org/tools/development-tools/manjaro-tools-livecd"
 license=('GPL-3.0-or-later')
 makedepends=('git')
-_commit=503a60fb5f022f9d9d78506f9f1bc0fad35dac31
+_commit=56b53f56a2d35e05eeebe2a4f028b30afc93a99f
 source=("git+https://gitlab.manjaro.org/tools/development-tools/manjaro-tools-livecd.git#commit=${_commit}")
-sha256sums=('70c78d437d3a7a1a5a61a483d6bffdcd4a07006304d4a8ffe9814c4a5f5cac36')
+sha256sums=('a1d296b6442a5825e415cd484e38ff9a71c7a260225196d9748ca020bea26b9c')
 
 pkgver() {
+  cd manjaro-tools-livecd
   git show -s --date=format:'%Y%m%d' --format=%cd
 }
 
